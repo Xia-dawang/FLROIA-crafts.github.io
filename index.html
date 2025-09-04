@@ -3,54 +3,483 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FLROIA Crafts</title>
+    <title>FLROIA 花园工坊 - 可持续羊毛制品</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            max-width: 800px;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            color: #4a5d4a;
+            background: linear-gradient(to bottom, #e8f5e8 0%, #f0f8f0 50%, #e0f0e0 100%);
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* 背景装饰 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(144, 238, 144, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 60%, rgba(173, 255, 173, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 60% 90%, rgba(152, 251, 152, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
             margin: 0 auto;
             padding: 20px;
-            background-color: #f5f5f5;
         }
+
         .header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 60px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 50px 40px;
+            box-shadow: 0 15px 35px rgba(76, 175, 80, 0.1);
+            border: 2px solid rgba(144, 238, 144, 0.3);
+            position: relative;
         }
-        .project {
+
+        .header::before {
+            content: '🌿';
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            font-size: 2em;
             background: white;
-            padding: 20px;
+            padding: 5px 10px;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.2);
+        }
+
+        .header::after {
+            content: '🐑';
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            font-size: 2em;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.2);
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            color: #2e7d32;
+            margin-bottom: 15px;
+            font-family: 'Georgia', serif;
+            font-weight: normal;
+            text-shadow: 2px 2px 4px rgba(46, 125, 50, 0.1);
+        }
+
+        .header .subtitle {
+            font-size: 1.4em;
+            color: #4a5d4a;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .header .tagline {
+            font-size: 1.1em;
+            color: #6b806b;
+            font-weight: 300;
+        }
+
+        .philosophy-section {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 50px;
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.1);
+            border-left: 5px solid #81c784;
+            position: relative;
+        }
+
+        .philosophy-section::before {
+            content: '♻️';
+            position: absolute;
+            top: -10px;
+            right: 20px;
+            font-size: 1.5em;
+            background: white;
+            padding: 8px;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.2);
+        }
+
+        .philosophy-section h2 {
+            color: #2e7d32;
+            font-size: 2.2em;
             margin-bottom: 20px;
-            border-radius: 8px;
+            text-align: center;
+        }
+
+        .philosophy-section p {
+            font-size: 1.2em;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .product {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(76, 175, 80, 0.15);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 2px solid rgba(144, 238, 144, 0.3);
+        }
+
+        .product:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(76, 175, 80, 0.25);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3) 0%, transparent 40%),
+                radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.2) 0%, transparent 40%);
+        }
+
+        .product-content {
+            padding: 30px;
+            position: relative;
+        }
+
+        .product h3 {
+            font-size: 1.6em;
+            color: #2e7d32;
+            margin-bottom: 15px;
+            font-family: 'Georgia', serif;
+        }
+
+        .product-description {
+            color: #5d6c5d;
+            margin-bottom: 20px;
+            font-size: 1em;
+            line-height: 1.7;
+        }
+
+        .product-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .feature-tag {
+            background: linear-gradient(45deg, #81c784, #66bb6a);
+            color: white;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+            box-shadow: 0 3px 10px rgba(102, 187, 106, 0.3);
+        }
+
+        .sustainability-badge {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(76, 175, 80, 0.1);
+            color: #2e7d32;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .sustainability-badge::before {
+            content: '🌱';
+            margin-right: 8px;
+        }
+
+        .product-link {
+            display: inline-block;
+            background: linear-gradient(45deg, #4caf50, #388e3c);
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .product-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        .about-garden {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 45px;
+            margin-bottom: 40px;
+            box-shadow: 0 15px 35px rgba(76, 175, 80, 0.1);
+            position: relative;
+            border: 2px solid rgba(144, 238, 144, 0.3);
+        }
+
+        .about-garden::before {
+            content: '🌸';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2em;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.2);
+        }
+
+        .about-garden h2 {
+            color: #2e7d32;
+            font-size: 2.5em;
+            margin-bottom: 25px;
+            text-align: center;
+            font-family: 'Georgia', serif;
+        }
+
+        .about-garden p {
+            font-size: 1.15em;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 20px;
+            line-height: 1.8;
+        }
+
+        .contact-section {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(200, 230, 201, 0.8), rgba(165, 214, 167, 0.8));
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 15px 35px rgba(76, 175, 80, 0.15);
+            border: 2px solid rgba(144, 238, 144, 0.4);
+        }
+
+        .contact-section h2 {
+            color: #2e7d32;
+            margin-bottom: 25px;
+            font-size: 2em;
+            font-family: 'Georgia', serif;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.9);
+            color: #2e7d32;
+            text-decoration: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            border: 2px solid rgba(76, 175, 80, 0.2);
+            font-weight: 500;
+        }
+
+        .contact-link:hover {
+            background: rgba(255, 255, 255, 1);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(76, 175, 80, 0.2);
+        }
+
+        .garden-decoration {
+            position: fixed;
+            font-size: 1.2em;
+            opacity: 0.1;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+
+            .header, .philosophy-section, .about-garden {
+                padding: 30px 20px;
+            }
         }
     </style>
 </head>
 <body>
-    <header>
-        <h1>Welcome to FLROIA Crafts</h1>
-        <nav>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <section id="about">
-            <h2>About Us</h2>
-            <p>FLROIA Crafts is a community-driven platform for artisans and crafters.</p>
-        </section>
-        <section id="services">
-            <h2>Our Services</h2>
-            <p>We offer a variety of services to help you showcase and sell your crafts.</p>
-        </section>
-        <section id="contact">
-            <h2>Contact Us</h2>
-            <p>If you have any questions, feel free to reach out!</p>
-        </section>
-    </main>
-    <footer>
-        <p>&copy; 2023 FLROIA Crafts. All rights reserved.</p>
-    </footer>
+    <!-- 装饰元素 -->
+    <div class="garden-decoration" style="top: 10%; left: 5%;">🌿</div>
+    <div class="garden-decoration" style="top: 20%; right: 8%; animation-delay: -2s;">🌸</div>
+    <div class="garden-decoration" style="top: 30%; left: 15%; animation-delay: -1s;">🌺</div>
+    <div class="garden-decoration" style="top: 50%; right: 12%; animation-delay: -3s;">🌷</div>
+    <div class="garden-decoration" style="top: 60%; left: 3%; animation-delay: -4s;">🍃</div>
+    <div class="garden-decoration" style="bottom: 30%; right: 20%; animation-delay: -2.5s;">💐</div>
+    <div class="garden-decoration" style="bottom: 20%; right: 5%; animation-delay: -3s;">🌻</div>
+    <div class="garden-decoration" style="bottom: 40%; left: 8%; animation-delay: -1.5s;">🦋</div>
+
+    <div class="container">
+        <div class="header">
+            <h1>FLROIA 花园工坊</h1>
+            <p class="subtitle">手工羊毛制品 · 自然可持续</p>
+            <p class="tagline">在花园的灵感中，编织温暖与美好</p>
+        </div>
+
+        <div class="philosophy-section">
+            <h2>我们的理念</h2>
+            <p>我们相信，最美好的创作来源于与自然的和谐共处。每一件羊毛制品都承载着我们对可持续生活的坚持——选用天然优质羊毛，采用环保工艺，让每一针每一线都诉说着对地球的关爱。就像花园中的每一朵花都有其独特的美丽，我们的每一件作品都是独一无二的艺术品。</p>
+        </div>
+
+        <div class="products-grid">
+            <div class="product">
+                <div class="product-image">
+                    🧶
+                </div>
+                <div class="product-content">
+                    <div class="sustainability-badge">100% 天然羊毛</div>
+                    <h3>手织围巾系列</h3>
+                    <p class="product-description">采用新西兰优质美利奴羊毛，手工编织而成。每条围巾都拥有独特的花园图案，温暖柔软，适合四季佩戴。天然染料着色，对肌肤友好。</p>
+                    <div class="product-features">
+                        <span class="feature-tag">美利奴羊毛</span>
+                        <span class="feature-tag">手工编织</span>
+                        <span class="feature-tag">天然染料</span>
+                        <span class="feature-tag">花园图案</span>
+                    </div>
+                    <a href="#" class="product-link">查看详情</a>
+                </div>
+            </div>
+
+            <div class="product">
+                <div class="product-image">
+                    🧸
+                </div>
+                <div class="product-content">
+                    <div class="sustainability-badge">零废料制作</div>
+                    <h3>毛毡玩偶</h3>
+                    <p class="product-description">利用制作过程中的羊毛边角料，手工制作的可爱动物玩偶。每个玩偶都有着花园小动物的形象，是送给孩子们的最佳礼物，也是我们零废料理念的体现。</p>
+                    <div class="product-features">
+                        <span class="feature-tag">零废料</span>
+                        <span class="feature-tag">手工毛毡</span>
+                        <span class="feature-tag">安全材料</span>
+                        <span class="feature-tag">原创设计</span>
+                    </div>
+                    <a href="#" class="product-link">查看详情</a>
+                </div>
+            </div>
+
+            <div class="product">
+                <div class="product-image">
+                    🏠
+                </div>
+                <div class="product-content">
+                    <div class="sustainability-badge">可生物降解</div>
+                    <h3>居家织物</h3>
+                    <p class="product-description">包括坐垫套、地毯、壁挂等居家装饰用品。以花园为主题的设计，将自然的美感带入您的家中。所有产品均可完全生物降解，对环境零负担。</p>
+                    <div class="product-features">
+                        <span class="feature-tag">居家装饰</span>
+                        <span class="feature-tag">可降解</span>
+                        <span class="feature-tag">花园主题</span>
+                        <span class="feature-tag">定制服务</span>
+                    </div>
+                    <a href="#" class="product-link">查看详情</a>
+                </div>
+            </div>
+
+            <div class="product">
+                <div class="product-image">
+                    👶
+                </div>
+                <div class="product-content">
+                    <div class="sustainability-badge">婴儿安全认证</div>
+                    <h3>婴幼儿用品</h3>
+                    <p class="product-description">专为宝宝设计的羊毛制品，包括婴儿毯、小帽子、手套等。选用最柔软的羊毛，经过特殊处理，确保对宝宝娇嫩肌肤的呵护。通过国际婴儿用品安全标准认证。</p>
+                    <div class="product-features">
+                        <span class="feature-tag">婴儿专用</span>
+                        <span class="feature-tag">超柔软</span>
+                        <span class="feature-tag">安全认证</span>
+                        <span class="feature-tag">抗过敏</span>
+                    </div>
+                    <a href="#" class="product-link">查看详情</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-garden">
+            <h2>关于花园工坊</h2>
+            <p>FLROIA 花园工坊诞生于对自然生活的向往和对传统手工艺的热爱。我们的创作灵感来源于四季轮回的花园，每一件作品都承载着自然的馈赠和手工的温度。</p>
+            <p>我们坚持使用可持续的材料和工艺，不仅为了创造美丽的作品，更是为了保护我们共同的家园——地球。让我们一起用双手编织美好，用心灵感受自然。</p>
+        </div>
+
+        <div class="contact-section">
+            <h2>联系我们</h2>
+            <div class="contact-links">
+                <a href="mailto:hello@flroia-crafts.com" class="contact-link">📧 邮箱联系</a>
+                <a href="https://github.com/Xia-dawang" class="contact-link">🌿 作品展示</a>
+                <a href="#" class="contact-link">📱 微信小店</a>
+                <a href="#" class="contact-link">🛍️ 定制咨询</a>
+            </div>
+        </div>
+    </div>
 </body>
 </html>
